@@ -188,10 +188,10 @@ export function Dataset2Form({ onSubmit, onSimulationChange }: Dataset2FormProps
         />
       </div>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3 pt-1">
         <button
           type="submit"
-          className="rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-600"
+          className="rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-600"
         >
           Predict
         </button>
@@ -201,7 +201,7 @@ export function Dataset2Form({ onSubmit, onSimulationChange }: Dataset2FormProps
             setForm(initialValues);
             setErrors({});
           }}
-          className="rounded-xl border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-800 hover:bg-zinc-100"
+          className="rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100"
         >
           Reset
         </button>
@@ -211,14 +211,14 @@ export function Dataset2Form({ onSubmit, onSimulationChange }: Dataset2FormProps
             setForm(DATASET2_EXAMPLE);
             setErrors({});
           }}
-          className="rounded-xl border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-800 hover:bg-zinc-100"
+          className="rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100"
         >
           Use Example Values
         </button>
         <button
           type="button"
           onClick={() => setSimulationMode((prev) => !prev)}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
             simulationMode
               ? "border border-amber-300 bg-amber-100 text-amber-900 hover:bg-amber-200"
               : "border border-teal-300 bg-teal-50 text-teal-900 hover:bg-teal-100"
@@ -229,7 +229,7 @@ export function Dataset2Form({ onSubmit, onSimulationChange }: Dataset2FormProps
         </button>
       </div>
 
-      <p className="text-sm text-zinc-600">
+      <p className="text-sm font-medium text-zinc-700">
         Live simulation mode updates values automatically and runs prediction every ~2 seconds.
       </p>
     </form>

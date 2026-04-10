@@ -15,16 +15,16 @@ export function StatsDisplay() {
 
   return (
     <section className="grid gap-4 sm:grid-cols-3">
-      <div className="rounded-2xl border border-zinc-200 bg-white/75 p-4 shadow-sm">
-        <p className="text-xs uppercase tracking-wide text-zinc-500">Total Predictions Saved</p>
+      <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
+        <p className="text-xs font-semibold uppercase tracking-wide text-zinc-600">Total Predictions Saved</p>
         <p className="mt-2 text-2xl font-bold text-zinc-900">{predictionHistory.length}</p>
       </div>
-      <div className="rounded-2xl border border-zinc-200 bg-white/75 p-4 shadow-sm">
-        <p className="text-xs uppercase tracking-wide text-zinc-500">Average Model Accuracy</p>
+      <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
+        <p className="text-xs font-semibold uppercase tracking-wide text-zinc-600">Average Model Accuracy</p>
         <p className="mt-2 text-2xl font-bold text-zinc-900">{averageAccuracy.toFixed(1)}%</p>
       </div>
-      <div className="rounded-2xl border border-zinc-200 bg-white/75 p-4 shadow-sm">
-        <p className="text-xs uppercase tracking-wide text-zinc-500">Platform Uptime</p>
+      <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
+        <p className="text-xs font-semibold uppercase tracking-wide text-zinc-600">Platform Uptime</p>
         <p className="mt-2 text-2xl font-bold text-zinc-900">
           {health ? formatUptime(health.uptime) : "Unknown"}
         </p>

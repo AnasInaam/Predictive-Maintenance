@@ -84,7 +84,7 @@ export function PredictionClient({ modelId }: PredictionClientProps) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
-      <div className="space-y-5 rounded-3xl border border-zinc-200 bg-white/90 p-6 shadow-sm backdrop-blur">
+      <div className="space-y-5 rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-bold tracking-tight text-zinc-950">Predict Equipment Status</h1>
           <span className="rounded-full bg-zinc-900 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
@@ -98,7 +98,7 @@ export function PredictionClient({ modelId }: PredictionClientProps) {
           ) : null}
         </div>
 
-        <p className="text-sm leading-relaxed text-zinc-700">
+        <p className="text-sm leading-relaxed text-zinc-800">
           Enter real-time operational data to estimate failure risk and maintenance urgency.
         </p>
 
@@ -128,11 +128,11 @@ export function PredictionClient({ modelId }: PredictionClientProps) {
         ) : null}
       </div>
 
-      <aside className="rounded-3xl border border-zinc-200 bg-white/90 p-5 shadow-sm backdrop-blur">
+      <aside className="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm">
         <h2 className="text-lg font-semibold tracking-tight text-zinc-950">Recent Saved Predictions</h2>
         <ul className="mt-3 space-y-2 text-sm text-zinc-800">
           {predictionHistory.slice(0, 6).map((record) => (
-            <li key={record.id} className="rounded-xl border border-zinc-200 bg-white p-3">
+            <li key={record.id} className="rounded-xl border border-zinc-200 bg-zinc-50 p-3">
               <p className="font-semibold text-zinc-950">{record.modelId}</p>
               <p className="font-medium text-zinc-800">{record.result.prediction_label}</p>
               <p className="text-xs font-medium text-zinc-600">

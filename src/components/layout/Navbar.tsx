@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { Activity, MoonStar, Sun } from "lucide-react";
 
@@ -34,6 +35,7 @@ function subscribeToThemePreference(onStoreChange: () => void) {
 }
 
 export function Navbar() {
+  const pathname = usePathname();
   const dark = useSyncExternalStore(subscribeToThemePreference, readThemePreference, () => false);
 
   useEffect(() => {
@@ -48,27 +50,48 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-300/60 bg-white/70 backdrop-blur-xl">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link href="/" className="inline-flex items-center gap-2 text-zinc-900">
+    <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/95 shadow-sm backdrop-blur-xl">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <Link href="/" className="inline-flex items-center gap-2 text-zinc-950">
           <Activity className="h-5 w-5 text-teal-700" />
-          <span className="font-semibold tracking-wide">Predictive Maintenance</span>
+          <span className="text-sm font-bold tracking-wide sm:text-base">Predictive Maintenance</span>
         </Link>
 
-        <nav className="flex items-center gap-4 text-sm font-medium text-zinc-700">
-          <Link href="/models" className="hover:text-zinc-900">
+        <nav className="flex flex-wrap items-center justify-end gap-2 text-sm font-semibold text-zinc-800 sm:gap-3">
+          <Link
+            href="/models"
+            className={`rounded-lg px-2.5 py-1.5 transition ${
+              pathname === "/models"
+                ? "bg-teal-100 text-teal-900"
+                : "text-zinc-800 hover:bg-zinc-100 hover:text-zinc-950"
+            }`}
+          >
             Models
           </Link>
-          <Link href="/predict/dataset1" className="hover:text-zinc-900">
+          <Link
+            href="/predict/dataset1"
+            className={`rounded-lg px-2.5 py-1.5 transition ${
+              pathname === "/predict/dataset1"
+                ? "bg-teal-100 text-teal-900"
+                : "text-zinc-800 hover:bg-zinc-100 hover:text-zinc-950"
+            }`}
+          >
             Dataset 1
           </Link>
-          <Link href="/predict/dataset2" className="hover:text-zinc-900">
+          <Link
+            href="/predict/dataset2"
+            className={`rounded-lg px-2.5 py-1.5 transition ${
+              pathname === "/predict/dataset2"
+                ? "bg-teal-100 text-teal-900"
+                : "text-zinc-800 hover:bg-zinc-100 hover:text-zinc-950"
+            }`}
+          >
             Dataset 2
           </Link>
           <button
             type="button"
             onClick={toggleTheme}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 hover:bg-zinc-100"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-800 transition hover:bg-zinc-100"
             aria-label="Toggle theme"
           >
             {dark ? <Sun className="h-4 w-4" /> : <MoonStar className="h-4 w-4" />}
