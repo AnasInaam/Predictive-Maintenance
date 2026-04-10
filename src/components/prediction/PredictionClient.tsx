@@ -19,6 +19,8 @@ export function PredictionClient({ modelId }: PredictionClientProps) {
   const [result, setResult] = useState<PredictionResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [lastInput, setLastInput] = useState<Dataset1Input | Dataset2Input | null>(null);
+  const [simulationRunning, setSimulationRunning] = useState(false);
+  const [probabilityHistory, setProbabilityHistory] = useState<number[]>([]);
 
   const { predictionHistory, addPrediction, setLoading, isLoading, setModel } = usePredictionStore();
 
@@ -33,6 +35,7 @@ export function PredictionClient({ modelId }: PredictionClientProps) {
       const response = await predictDataset1(data);
       setResult(response);
       setLastInput(data);
+      setProbabilityHistory((prev) => [...prev.slice(-23), response.failure_probability]);
     } catch (err) {
       const message =
         typeof err === "object" && err && "error" in err
@@ -52,6 +55,7 @@ export function PredictionClient({ modelId }: PredictionClientProps) {
       const response = await predictDataset2(data);
       setResult(response);
       setLastInput(data);
+      setProbabilityHistory((prev) => [...prev.slice(-23), response.failure_probability]);
     } catch (err) {
       const message =
         typeof err === "object" && err && "error" in err
@@ -86,6 +90,12 @@ export function PredictionClient({ modelId }: PredictionClientProps) {
           <span className="rounded-full bg-zinc-900 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
             {MODEL_LABELS[modelId]}
           </span>
+          {simulationRunning ? (
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-emerald-900">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-600" />
+              Live Simulation
+            </span>
+          ) : null}
         </div>
 
         <p className="text-sm leading-relaxed text-zinc-700">
@@ -93,9 +103,9 @@ export function PredictionClient({ modelId }: PredictionClientProps) {
         </p>
 
         {modelId === "dataset1" ? (
-          <Dataset1Form onSubmit={onDataset1Submit} />
+          <Dataset1Form onSubmit={onDataset1Submit} onSimulationChange={setSimulationRunning} />
         ) : (
-          <Dataset2Form onSubmit={onDataset2Submit} />
+          <Dataset2Form onSubmit={onDataset2Submit} onSimulationChange={setSimulationRunning} />
         )}
 
         {isLoading ? <LoadingState /> : null}
@@ -106,9 +116,12 @@ export function PredictionClient({ modelId }: PredictionClientProps) {
             modelId={modelId}
             result={result}
             input={lastInput}
+            simulationRunning={simulationRunning}
+            probabilityHistory={probabilityHistory}
             onReset={() => {
               setResult(null);
               setError(null);
+              setProbabilityHistory([]);
             }}
             onSave={handleSave}
           />

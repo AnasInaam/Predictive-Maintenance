@@ -1,8 +1,8 @@
 "use client";
 
-import { AlertTriangle, Download, Save, ShieldCheck, Sparkles, TrendingUp } from "lucide-react";
+import { AlertTriangle, Download, FileJson, Save, ShieldCheck, Sparkles, TrendingUp } from "lucide-react";
 
-import { downloadCsvFile } from "@/lib/utils";
+import { downloadCsvFile, downloadJsonFile } from "@/lib/utils";
 import { Dataset1Input, Dataset2Input, ModelId, PredictionResponse } from "@/types";
 
 interface PredictionResultProps {
@@ -11,11 +11,40 @@ interface PredictionResultProps {
   onReset: () => void;
   onSave: () => void;
   input: Dataset1Input | Dataset2Input;
+  simulationRunning?: boolean;
+  probabilityHistory?: number[];
 }
 
-export function PredictionResult({ modelId, result, onReset, onSave, input }: PredictionResultProps) {
+function buildSparklinePath(values: number[], width: number, height: number) {
+  if (values.length < 2) {
+    return "";
+  }
+
+  const points = values.map((value, index) => {
+    const x = (index / (values.length - 1)) * width;
+    const y = height - value * height;
+    return `${x},${Math.max(2, Math.min(height - 2, y))}`;
+  });
+
+  return points.join(" ");
+}
+
+export function PredictionResult({
+  modelId,
+  result,
+  onReset,
+  onSave,
+  input,
+  simulationRunning = false,
+  probabilityHistory = [],
+}: PredictionResultProps) {
   const isFaulty = result.prediction === 1;
   const probabilityPercent = (result.failure_probability * 100).toFixed(1);
+  const trendSeries = [...probabilityHistory.slice(-15)];
+  if (trendSeries.length === 0 || trendSeries[trendSeries.length - 1] !== result.failure_probability) {
+    trendSeries.push(result.failure_probability);
+  }
+  const sparklinePoints = buildSparklinePath(trendSeries, 220, 52);
 
   function handleDownload() {
     downloadCsvFile(`prediction-${modelId}-${Date.now()}.csv`, [
@@ -32,6 +61,16 @@ export function PredictionResult({ modelId, result, onReset, onSave, input }: Pr
         ...input,
       },
     ]);
+  }
+
+  function handleJsonDownload() {
+    downloadJsonFile(`prediction-${modelId}-${Date.now()}.json`, {
+      modelId,
+      input,
+      output: result,
+      trend: trendSeries,
+      generatedAt: new Date().toISOString(),
+    });
   }
 
   const riskStyles: Record<string, string> = {
@@ -89,6 +128,32 @@ export function PredictionResult({ modelId, result, onReset, onSave, input }: Pr
         </span>
       </div>
 
+      <div className="mt-4 rounded-2xl border border-zinc-200 bg-white p-4">
+        <div className="flex items-center justify-between gap-3">
+          <h4 className="text-sm font-semibold text-zinc-900">Failure Probability Trend</h4>
+          {simulationRunning ? (
+            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-emerald-900">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-600" />
+              Live
+            </span>
+          ) : null}
+        </div>
+        {sparklinePoints ? (
+          <svg viewBox="0 0 220 52" className="mt-3 h-14 w-full" role="img" aria-label="Failure probability trend chart">
+            <polyline
+              points={sparklinePoints}
+              fill="none"
+              stroke="#0f766e"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        ) : (
+          <p className="mt-3 text-sm text-zinc-600">Trend appears after multiple predictions.</p>
+        )}
+      </div>
+
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
         <article className="rounded-2xl border border-zinc-200 bg-white p-4">
           <h4 className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900">
@@ -136,6 +201,14 @@ export function PredictionResult({ modelId, result, onReset, onSave, input }: Pr
         >
           <Download className="h-4 w-4" />
           Download Report
+        </button>
+        <button
+          type="button"
+          onClick={handleJsonDownload}
+          className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-900 hover:bg-zinc-100"
+        >
+          <FileJson className="h-4 w-4" />
+          Export JSON
         </button>
         <button
           type="button"

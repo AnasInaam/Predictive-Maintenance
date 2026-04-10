@@ -12,6 +12,7 @@ import { SelectField } from "@/components/shared/SelectField";
 
 interface Dataset1FormProps {
   onSubmit: (data: Dataset1Input) => Promise<void>;
+  onSimulationChange?: (running: boolean) => void;
 }
 
 const initialValues: Dataset1Input = {
@@ -46,7 +47,7 @@ function randomizeValue(value: number, min: number, max: number, step: number) {
   return Number(rounded.toFixed(getDecimals(step)));
 }
 
-export function Dataset1Form({ onSubmit }: Dataset1FormProps) {
+export function Dataset1Form({ onSubmit, onSimulationChange }: Dataset1FormProps) {
   const [form, setForm] = useState<Dataset1Input>(initialValues);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [simulationMode, setSimulationMode] = useState(false);
@@ -75,6 +76,10 @@ export function Dataset1Form({ onSubmit }: Dataset1FormProps) {
     setErrors({});
     await onSubmit(parsed.data);
   }
+
+  useEffect(() => {
+    onSimulationChange?.(simulationMode);
+  }, [onSimulationChange, simulationMode]);
 
   useEffect(() => {
     if (!simulationMode) {
