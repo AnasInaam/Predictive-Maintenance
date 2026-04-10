@@ -1,0 +1,18 @@
+{
+  "dataset1": {
+    "temperature": 75.5,
+    "pressure": 250.0,
+    "vibration": 45.2,
+    "humidity": 60.0,
+    "equipment_type": "Pump",
+    "location": "Chicago"
+  },
+  "dataset2": {
+    "temperature": 310.5,
+    "air_temperature": 298.2,
+    "rotational_speed": 1500,
+    "torque": 45.6,
+    "tool_wear": 120,
+    "equipment_type": "M"
+  }
+}

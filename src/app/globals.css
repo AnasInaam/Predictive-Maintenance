@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f4ef;
+  --foreground: #161616;
+  --card: rgba(255, 255, 255, 0.72);
+  --ring: #0f766e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root[data-theme="dark"] {
+  --background: #0b1117;
+  --foreground: #e7f0f3;
+  --card: rgba(17, 27, 37, 0.78);
+  --ring: #2dd4bf;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+.ui-input {
+  color: #18181b;
+}
+
+.ui-input::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+.ui-select {
+  color: #18181b;
+}
+
+.ui-select option {
+  background-color: #ffffff;
+  color: #18181b;
+}
+
+.ui-select option:checked {
+  background-color: #0f766e;
+  color: #ffffff;
+}
+
+.ui-select option:hover {
+  background-color: #e6fffb;
+  color: #0f172a;
+}
+
+.ui-range {
+  accent-color: #0f766e;
+}
+
+.ui-range::-webkit-slider-thumb {
+  appearance: none;
+  height: 1rem;
+  width: 1rem;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  background-color: #0f766e;
+  box-shadow: 0 1px 4px rgba(15, 118, 110, 0.35);
+}
+
+.ui-range::-moz-range-thumb {
+  height: 1rem;
+  width: 1rem;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  background-color: #0f766e;
+  box-shadow: 0 1px 4px rgba(15, 118, 110, 0.35);
+}
+
+.bg-app-gradient {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(245, 158, 11, 0.18), transparent 42%),
+    radial-gradient(circle at 100% 0%, rgba(45, 212, 191, 0.18), transparent 48%),
+    linear-gradient(180deg, var(--background), color-mix(in oklab, var(--background), #d6f0ee 18%));
+}
+
+:root[data-theme="dark"] .bg-app-gradient {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(251, 146, 60, 0.14), transparent 42%),
+    radial-gradient(circle at 100% 0%, rgba(20, 184, 166, 0.14), transparent 48%),
+    linear-gradient(180deg, var(--background), color-mix(in oklab, var(--background), #07131d 18%));
+}
+
+:root[data-theme="dark"] .ui-input,
+:root[data-theme="dark"] .ui-select {
+  color: #18181b;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: fade-up 360ms ease-out both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
