@@ -92,7 +92,7 @@ python -m pytest backend -q
 ### Backend (Render)
 
 - Build: `pip install -r requirements.txt`
-- Start: `gunicorn -c gunicorn_config.py app:app`
+- Start: `gunicorn -c gunicorn_config.py wsgi:app`
 
 ### Frontend (Vercel)
 
